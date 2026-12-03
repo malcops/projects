@@ -4,6 +4,7 @@ package main
 import (
     "image/color"
     "machine"
+    "strconv"
     "time"
 
     "tinygo.org/x/drivers"
@@ -63,7 +64,22 @@ func main() {
         color.RGBA{255, 255, 0, 255},
     )
 
+    uart := machine.UART0
+
+    uart.Configure(machine.UARTConfig{
+        BaudRate: 115200,
+    })
+
+    counter := 0
+
     for {
+        msg := "Hello from ESP32! Counter: " +
+            strconv.Itoa(counter) + "\r\n"
+
+        uart.Write([]byte(msg))
+
+        counter++
         time.Sleep(time.Second)
     }
+
 }
