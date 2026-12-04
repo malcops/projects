@@ -1,0 +1,7 @@
+default:
+    @just --list
+
+
+# build/flash to ESP32
+flash:
+    ../../tinyesp32/tinygo/build/tinygo flash -target=esp32-generic main.go
